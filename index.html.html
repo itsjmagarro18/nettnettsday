@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Nettnett</title>
+
+<style>
+
+body{
+margin:0;
+font-family: Arial;
+text-align:center;
+background: linear-gradient(120deg,#ff9a9e,#fad0c4);
+overflow-x:hidden;
+}
+
+/* card */
+
+.card{
+background:white;
+width:700px;
+margin:100px auto;
+padding:40px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+color:#ff4d6d;
+}
+
+p{
+font-size:17px;
+line-height:1.7;
+color:#444;
+}
+
+button{
+background:#ff4d6d;
+color:white;
+border:none;
+padding:12px 25px;
+font-size:16px;
+border-radius:25px;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff1f4b;
+}
+
+#hiddenMessage{
+display:none;
+margin-top:25px;
+text-align:left;
+}
+
+/* photo gallery */
+
+.gallery{
+margin-top:30px;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.gallery img{
+width:250px;
+border-radius:15px;
+box-shadow:0 6px 15px rgba(0,0,0,0.2);
+transition:transform .3s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+/* floating hearts */
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(0); opacity:1;}
+to{transform:translateY(-100vh); opacity:0;}
+}
+
+/* confetti */
+
+.confetti{
+position:fixed;
+width:10px;
+height:10px;
+background:red;
+top:-10px;
+animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(100vh) rotate(360deg);
+opacity:0;
+}
+}
+
+</style>
+
+<script>
+
+/* show message */
+
+function showMessage(){
+document.getElementById("hiddenMessage").style.display="block";
+launchConfetti();
+}
+
+/* floating hearts */
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="💗";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+
+setInterval(createHeart,500);
+
+/* confetti */
+
+function launchConfetti(){
+
+for(let i=0;i<120;i++){
+
+const confetti=document.createElement("div");
+confetti.classList.add("confetti");
+
+confetti.style.left=Math.random()*100+"vw";
+confetti.style.backgroundColor=
+"rgb("+Math.random()*255+","+Math.random()*255+","+Math.random()*255+")";
+
+confetti.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(confetti);
+
+setTimeout(()=>{
+confetti.remove();
+},3000);
+
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Happy Birthday, Nettnett! 🎉💗</h1>
+
+<p>I made this little website just for you. Click the button below. ✨</p>
+
+<button onclick="showMessage()">Open My Message</button>
+
+<div id="hiddenMessage">
+
+<p>
+
+Happy Birthday, Nettnett! 🎉💗<br><br>
+
+Alam mo ba, sobrang thankful ako na dumating ka sa buhay ko. Since first year college, ikaw na talaga yung naging constant ko. Hindi ko ma-imagine kung paano ko na-survive ang college life kung wala ka. You made everything bearable, from stressful requirements, reporting, thesis, hanggang sa lahat ng by-pair activities na lagi tayong magkasama. Parang automatic na, kapag may pair work, tayo na agad. 🤍<br><br>
+
+I’m so grateful because you always know me so well. Kahit hindi ako magsalita, nararamdaman mo agad kapag nervous ako, sad, or anxious. Ikaw talaga yung una kong naiisip lapitan kapag overwhelmed na ako sa lahat. You became my safe place, my shoulder to cry on, at yung taong laging nagpapakalma sa akin kapag parang hindi ko na kaya.<br><br>
+
+I will always treasure our simple but meaningful bondings. Yung paggastos natin kahit wala na tayong pera, yung mga massage days, pagnood ng cinema, at syempre pagkain sa Point and Grill. Those moments may look simple to others, pero for me, they are some of the happiest memories of my college life. ✨<br><br>
+
+This semester feels a little different because we are both busy with our OJT in different schools, and we did not get to see or talk as much as before. But even with that distance, nothing changed. Ikaw pa rin yung bestfriend ko na alam kong nandiyan lang anytime.<br><br>
+
+I will never forget how ikaw agad yung naisip ko nung sobrang overwhelmed ako sa teaching demonstration ko, because I know that if I talk to you, you will calm me down and remind me that I can do it. Ganun ka kahalaga sa akin.<br><br>
+
+Thank you for being my bestfriend, my partner, my comfort person, and my constant throughout this crazy college journey. I am so proud of you and everything you are becoming.<br><br>
+
+I hope this birthday reminds you how loved, appreciated, and valued you are.<br><br>
+
+Happy Birthday again, Nettnett. I love you always. 🤍🎂<br><br>
+
+P.S. Pa-massage at Point and Grill na tayo soon. Miss na miss na kita. 🫶✨
+
+</p>
+
+<div class="gallery">
+
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
